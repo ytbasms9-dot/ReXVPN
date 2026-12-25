@@ -16,9 +16,9 @@ class QuickTile : TileService() {
 
         /** Android 13+: ask to put the tile in the quick panel. */
         fun askAdd(c: android.app.Activity, done: (String) -> Unit) {
-            if (Build.VERSION.SDK_INT < 33) { done("Pull down the quick panel, tap the pencil (edit) and drag \"ReX VPN\" up"); return }
+            if (Build.VERSION.SDK_INT < 33) { done("Pull down the quick panel, tap the pencil (edit) and drag \"Luffy Workz Tunnel\" up"); return }
             val sb = c.getSystemService(android.app.StatusBarManager::class.java)
-            sb.requestAddTileService(ComponentName(c, QuickTile::class.java), "ReX VPN", Icon.createWithResource(c, R.drawable.ic_stat), c.mainExecutor) { r ->
+            sb.requestAddTileService(ComponentName(c, QuickTile::class.java), "Luffy Workz Tunnel", Icon.createWithResource(c, R.drawable.ic_stat), c.mainExecutor) { r ->
                 done(when (r) { 1 -> "Already in the quick panel"; 2 -> "Added to the quick panel"; else -> "Not added" })
             }
         }
@@ -33,7 +33,7 @@ class QuickTile : TileService() {
         val t = qsTile ?: return
         val p = Store.selected(this)?.node
         t.state = when (Core.state) { Core.OFF -> Tile.STATE_INACTIVE; else -> Tile.STATE_ACTIVE }
-        t.label = "ReX VPN"
+        t.label = "Luffy Workz Tunnel"
         if (Build.VERSION.SDK_INT >= 29) t.subtitle = when (Core.state) {
             Core.ON -> if (Core.noNet) "No internet, stays on" else p?.name?.ifEmpty { "Connected" } ?: "Connected"
             Core.CONNECTING -> "Connecting…"

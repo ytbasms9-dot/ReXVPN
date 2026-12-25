@@ -66,7 +66,7 @@
                 <data android:scheme="file" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-            <!-- OpenVPN files: "Open with ReX VPN" from the browser download or a file manager -->
+            <!-- OpenVPN files: "Open with Luffy Workz Tunnel" from the browser download or a file manager -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -106,7 +106,7 @@
             android:name=".QuickTile"
             android:exported="true"
             android:icon="@drawable/ic_stat"
-            android:label="ReX VPN"
+            android:label="Luffy Workz Tunnel"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
@@ -116,7 +116,7 @@
         <!-- exported=false: only this app (its PendingIntent) and the system widget host can reach it;
              other apps cannot toggle the VPN through the widget. -->
         <receiver android:name=".Installer$Receiver" android:exported="false" />
-        <receiver android:name=".RexWidget" android:exported="false" android:label="Rex Toggle">
+        <receiver android:name=".RexWidget" android:exported="false" android:label="Luffy Toggle">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

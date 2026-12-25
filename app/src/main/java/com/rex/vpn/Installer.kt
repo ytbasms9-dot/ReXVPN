@@ -17,7 +17,7 @@ import java.net.Proxy
 import java.net.URL
 
 /** Internet for the app's own requests (update check, update download, server country).
- *  The app is kept out of its own VPN (its engines must go out directly), so while ReX VPN
+ *  The app is kept out of its own VPN (its engines must go out directly), so while Luffy Workz Tunnel
  *  is connected these requests go THROUGH the tunnel (the app's private loopback test proxy),
  *  never around it. With another VPN app on, Android already sends them through that VPN.
  *  Only OpenVPN configs have no loopback proxy.
@@ -47,7 +47,7 @@ object Net {
 
     fun <T> fetch(url: String, ua: String, follow: Boolean = true, tries: Int = 2, direct: Boolean = false, block: (HttpURLConnection) -> T): T {
         val tunnel = !direct && tunnel()
-        // ReX VPN on (or connecting) but no way through it (OpenVPN, still connecting): wait, never go around it.
+        // Luffy Workz Tunnel on (or connecting) but no way through it (OpenVPN, still connecting): wait, never go around it.
         if (!direct && !tunnel && Core.state != Core.OFF)
             throw Exception(if (Core.state == Core.ON) "not possible through this VPN config right now (OpenVPN)" else "the VPN is still connecting")
         var last: Throwable? = null
@@ -88,7 +88,7 @@ object Installer {
     /** false = the phone first needs "Install unknown apps" for this app (settings opened). */
     fun allowed(a: Activity): Boolean {
         if (Build.VERSION.SDK_INT >= 26 && !a.packageManager.canRequestPackageInstalls()) {
-            Toast.makeText(a, "Allow ReX VPN to install updates, then tap Update again", Toast.LENGTH_LONG).show()
+            Toast.makeText(a, "Allow Luffy Workz Tunnel to install updates, then tap Update again", Toast.LENGTH_LONG).show()
             try { a.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + a.packageName))) } catch (e: Exception) { }
             return false
         }
@@ -144,15 +144,15 @@ object Installer {
         return d.digest().joinToString("") { "%02x".format(it) }
     }
 
-    /** Is this file whole and really ReX VPN's? Throws [Bad] with the reason when not. */
+    /** Is this file whole and really Luffy Workz Tunnel's? Throws [Bad] with the reason when not. */
     private fun check(a: Activity, f: File, sha: String) {
         if (sha.isNotEmpty() && sha256(f) != sha) throw Bad("the downloaded file is damaged")
-        // The file must carry ReX VPN's own signature (APK v2/v3 block), checked here
+        // The file must carry Luffy Workz Tunnel's own signature (APK v2/v3 block), checked here
         // too, before Android's own check: a swapped or v1-only file is refused.
         val want = BuildConfig.SIG.uppercase().filter { it in '0'..'9' || it in 'A'..'F' }
         if (want.length == 64) {
             val certs = ApkSig.certDigests(f)
-            if (certs.isEmpty() || certs.any { it != want }) throw Bad("the downloaded file is not signed by ReX VPN")
+            if (certs.isEmpty() || certs.any { it != want }) throw Bad("the downloaded file is not signed by Luffy Workz Tunnel")
         }
         val pkg = try { a.packageManager.getPackageArchiveInfo(f.absolutePath, 0)?.packageName } catch (e: Throwable) { null }
         if (pkg != a.packageName) throw Bad("the downloaded file is damaged")

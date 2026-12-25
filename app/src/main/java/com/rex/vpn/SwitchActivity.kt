@@ -309,7 +309,7 @@ class SwitchActivity : Base() {
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Card(viewType == 1)
         override fun onBindViewHolder(holder: Card, position: Int) {
             if (items.isEmpty()) {
-                holder.empty?.text = if (none) "No configs yet\nAdd one in ReX VPN, then tap Switch again." else "No configs here"
+                holder.empty?.text = if (none) "No configs yet\nAdd one in Luffy Workz Tunnel, then tap Switch again." else "No configs here"
                 return
             }
             val p = items[position]

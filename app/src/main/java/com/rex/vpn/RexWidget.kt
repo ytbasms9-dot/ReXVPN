@@ -57,7 +57,7 @@ open class RexWidget : AppWidgetProvider() {
         private fun view(c: Context): RemoteViews {
             val v = RemoteViews(c.packageName, R.layout.widget); val l = look()
             v.setImageViewResource(R.id.w_icon, l.icon)
-            v.setTextViewText(R.id.w_label, if (l == Look.OFF) "Rex Toggle" else l.word)
+            v.setTextViewText(R.id.w_label, if (l == Look.OFF) "Luffy Toggle" else l.word)
             v.setOnClickPendingIntent(R.id.w_root, tap(c))
             return v
         }

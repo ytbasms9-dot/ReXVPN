@@ -344,7 +344,7 @@ class SettingsActivity : Base() {
         row("Always-on VPN", "Android setting: keep the VPN on, block without VPN", null, "Open") {
             try { startActivity(Intent(Settings.ACTION_VPN_SETTINGS)) } catch (e: Exception) { }
         }
-        row("Quick toggle", "Add ReX VPN to the quick settings panel", null, "Add") { QuickTile.askAdd(this) { toast(it) } }
+        row("Quick toggle", "Add Luffy Workz Tunnel to the quick settings panel", null, "Add") { QuickTile.askAdd(this) { toast(it) } }
 
         sec("Apps and routing", "apps", C.blue)
         drawPerApp()

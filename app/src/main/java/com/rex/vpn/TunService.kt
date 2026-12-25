@@ -546,7 +546,7 @@ class TunService : VpnService() {
             var added = 0
             for (a in apps) try { b.addAllowedApplication(a); added++ } catch (e: Exception) { }
             // None of the chosen apps is installed any more: Android would then tunnel EVERY app
-            // (ReX VPN itself too, a loop). Refuse instead.
+            // (Luffy Workz Tunnel itself too, a loop). Refuse instead.
             if (added == 0) throw Fatal("Per-app proxy: none of the selected apps is installed. Choose apps in Settings, or set per-app proxy to Off.")
         }
         else {
@@ -561,7 +561,7 @@ class TunService : VpnService() {
         Core.log("Preparing VPN routes")
         Core.log("VPN routes: 0.0.0.0/0, ::/0 · MTU " + Core.mtu(this) + " · DNS " + Core.dns(this).joinToString(", "))
         val b = Builder()
-        b.setSession(n.name.ifEmpty { "ReX VPN" })
+        b.setSession(n.name.ifEmpty { "Luffy Workz Tunnel" })
         b.setMtu(Core.mtu(this))
         b.addAddress("10.10.14.1", 30)
         b.addRoute("0.0.0.0", 0)
@@ -665,7 +665,7 @@ class TunService : VpnService() {
                 Core.log(SshLog.customDns(s.dns.ifEmpty { Core.dns(this) }))
             }
             val b = Builder()
-            b.setSession(n.name.ifEmpty { "ReX VPN" })
+            b.setSession(n.name.ifEmpty { "Luffy Workz Tunnel" })
             b.setMtu(s.mtu.coerceIn(1280, 1500))
             b.addAddress(s.ip, s.prefix)
             if (s.ip6.isNotEmpty()) try { b.addAddress(s.ip6, s.prefix6) } catch (e: Exception) { }
@@ -1035,7 +1035,7 @@ class TunService : VpnService() {
                     if (net == null) { if (++none >= 2) netGone(g) } else { none = 0; if (!hasNet) netUp(g, net) }
                 } catch (e: Exception) { }
                 if (s == 0 || (!hasNet && offlineLong())) continue
-                if (told++ < 20) Core.log("The phone stopped ReX VPN for $s s (its battery saver). Settings → Battery optimization → Allow")
+                if (told++ < 20) Core.log("The phone stopped Luffy Workz Tunnel for $s s (its battery saver). Settings → Battery optimization → Allow")
                 if ("wake" !in events) events.offer("wake")
             }
         }.apply { isDaemon = true }.start()
@@ -1267,7 +1267,7 @@ class TunService : VpnService() {
     /** "[Group] config name" (no group shown for the Default list) — the card's name line. */
     private fun nameTitle(): String {
         val g = shown().group
-        val n = Core.name.ifEmpty { "ReX VPN" }
+        val n = Core.name.ifEmpty { "Luffy Workz Tunnel" }
         return if (g.isNullOrEmpty()) n else "[$g] $n"
     }
 
@@ -1431,10 +1431,10 @@ class TunService : VpnService() {
     private fun foreground(text: String) = synchronized(cardLock) { postForeground(text) }
 
     private fun postForeground(text: String) {
-        val t = if (Core.name.isEmpty()) "ReX VPN" else title()
+        val t = if (Core.name.isEmpty()) "Luffy Workz Tunnel" else title()
         val b = builder(t, text)
         if (Store.flag(this, "nspeed", true)) try {
-            val name = if (Core.name.isEmpty()) "ReX VPN" else nameTitle()
+            val name = if (Core.name.isEmpty()) "Luffy Workz Tunnel" else nameTitle()
             b.setStyle(Notification.DecoratedCustomViewStyle()).setCustomContentView(cardViews(name, text, small = true)).setCustomBigContentView(cardViews(name, text))
         } catch (e: Throwable) { }
         val n = b.build()

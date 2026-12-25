@@ -16,15 +16,15 @@ import javax.crypto.spec.SecretKeySpec
 /**
  * Locked configs (rexv://, format v2): the real link is encrypted, server details are
  * hidden in the app, and the owner can add rules (device, expiry, root, sniffers, logs, Wi-Fi).
- * Only the CURRENT ReX VPN format runs here: older locked files (rext://) and
+ * Only the CURRENT Luffy Workz Tunnel format runs here: older locked files (rext://) and
  * old-version locked files are refused without decrypting or showing their contents.
  * Note: this stops normal users from copying your server, not a determined reverse engineer.
  */
 object Lock {
     const val FORMAT_V = 2
     const val SCHEME = "rexv://"
-    const val LEGACY_WHY = "This locked file is from an old version and does not run in ReX VPN. Ask the owner to export it again from the new ReX VPN app"
-    const val ORIGINAL_WHY = "This config only runs in the original ReX VPN app"
+    const val LEGACY_WHY = "This locked file is from an old version and does not run in Luffy Workz Tunnel. Ask the owner to export it again from the new Luffy Workz Tunnel app"
+    const val ORIGINAL_WHY = "This config only runs in the original Luffy Workz Tunnel app"
 
     /** Any locked link, current or legacy (both are treated as sealed, never edited/shared). */
     fun isLockedLink(link: String): Boolean {
@@ -35,7 +35,7 @@ object Lock {
     /** Old-format locked file (pre-v2): refused, contents never opened. */
     fun isLegacyLink(link: String): Boolean = link.trimStart().lowercase().startsWith("rext://")
 
-    /** Pure format gate: only the current ReX VPN locked format is accepted. */
+    /** Pure format gate: only the current Luffy Workz Tunnel locked format is accepted. */
     fun formatOk(o: JSONObject): Boolean = o.optString("app") == "rexvpn" && o.optInt("v", 0) == FORMAT_V
 
     /** The build's lock secret is stored split in two masked halves (never as one plain

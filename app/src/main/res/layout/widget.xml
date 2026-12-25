@@ -22,7 +22,7 @@
             android:maxHeight="66dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_toggle_off"
-            android:contentDescription="Rex Toggle" />
+            android:contentDescription="Luffy Toggle" />
     </FrameLayout>
 
     <TextView
@@ -31,7 +31,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="8dp"
-        android:text="Rex Toggle"
+        android:text="Luffy Toggle"
         android:textColor="#FFFFFF"
         android:textSize="12.5sp"
         android:fontFamily="sans-serif-medium"

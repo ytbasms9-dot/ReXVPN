@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 
 /**
- * Invisible trampoline for the long-press / pinned "Rex Toggle" shortcut.
+ * Invisible trampoline for the long-press / pinned "Luffy Toggle" shortcut.
  * App shortcuts can only launch an activity, so this forwards straight to
  * RexWidget.toggle() — the exact widget click action: connect/stop without
  * opening the app. No UI is ever shown (Theme.NoDisplay, finishes at once).

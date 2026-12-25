@@ -391,7 +391,7 @@ fun android.app.Activity.updatePopup(info: Update.Info, onLater: () -> Unit, onS
     logo.setImageResource(R.drawable.logo)
     root.addView(logo, lp(dp(72), dp(72)))
     root.addView(label("🎉 New update available", 19f, C.text, true).also { it.gravity = Gravity.CENTER; it.setPadding(0, dp(14), 0, 0) })
-    root.addView(label("ReX VPN v" + info.latest + "  ·  you have v" + info.current, 13f, C.muted).also { it.gravity = Gravity.CENTER; it.setPadding(0, dp(5), 0, 0) })
+    root.addView(label("Luffy Workz Tunnel v" + info.latest + "  ·  you have v" + info.current, 13f, C.muted).also { it.gravity = Gravity.CENTER; it.setPadding(0, dp(5), 0, 0) })
     val hl = Update.highlights(info.notes)
     if (hl.isNotEmpty()) root.addView(label(hl, 13f, C.text).also { it.setPadding(0, dp(14), 0, 0); it.setLineSpacing(0f, 1.25f) })
     val upd = button("⬇  Update now", true)
