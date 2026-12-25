@@ -129,7 +129,7 @@ class Dec22FixesTest {
 
     @Test fun updateDigestFromGitHub() {
         val h = "ab".repeat(32)
-        fun rel(d: String) = org.json.JSONObject("""{"assets":[{"name":"a.apk","browser_download_url":"https://github.com/chaliraza777/ReXVPN/releases/download/v1/a.apk","digest":"$d"}]}""")
+        fun rel(d: String) = org.json.JSONObject("""{"assets":[{"name":"a.apk","browser_download_url":"https://github.com/ytbasms9-dot/ReXVPN/releases/download/v1/a.apk","digest":"$d"}]}""")
         assertEquals(h, Update.shaOf(rel("sha256:$h")))
         assertEquals("", Update.shaOf(rel("sha256:zz"))); assertEquals("", Update.shaOf(rel("")))
     }

@@ -15,7 +15,7 @@ import org.junit.Test
 class UpdateTest {
 
     private fun rel(tag: String, pre: Boolean = false, draft: Boolean = false,
-                    url: String = "https://github.com/chaliraza777/ReXVPN/releases/tag/$tag",
+                    url: String = "https://github.com/ytbasms9-dot/ReXVPN/releases/tag/$tag",
                     body: String = "notes", pub: String = ""): String =
         """{"tag_name":"$tag","name":"ReX VPN $tag","prerelease":$pre,"draft":$draft,"html_url":"$url","body":"$body","published_at":"$pub"}"""
 
@@ -24,7 +24,7 @@ class UpdateTest {
         assertNotNull(info)
         assertEquals("0.1.10", info!!.latest)
         assertTrue(info.newer)
-        assertEquals("https://github.com/chaliraza777/ReXVPN/releases/tag/v0.1.10", info.url)
+        assertEquals("https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v0.1.10", info.url)
     }
 
     @Test fun stableNewerThanPrereleaseInstall() {
@@ -82,28 +82,28 @@ class UpdateTest {
         assertNull(Update.parse("[]", "1.0.0"))
         assertNull(Update.parse("""{"message":"Not Found"}""", "1.0.0"))                 // 404 body
         assertNull(Update.parse("""{"message":"API rate limit exceeded"}""", "1.0.0"))    // 403 body
-        assertNull(Update.parse("""[{"html_url":"https://github.com/chaliraza777/ReXVPN/releases/tag/x"}]""", "1.0.0"))
+        assertNull(Update.parse("""[{"html_url":"https://github.com/ytbasms9-dot/ReXVPN/releases/tag/x"}]""", "1.0.0"))
         assertNull(Update.parse("""[{"tag_name":"nightly"}]""", "1.0.0"))
         assertNull(Update.parse("[${rel("v1.0.0")}]", ""))                               // unknown current
         assertNull(Update.parse("[${rel("v1.0.0")}]", "unknown"))
     }
 
     @Test fun nameFallbackOnlyWhenItIsAVersion() {
-        val ok = Update.parse("""[{"name":"v1.1.0","html_url":"https://github.com/chaliraza777/ReXVPN/releases/tag/v1.1.0"}]""", "1.0.0")
+        val ok = Update.parse("""[{"name":"v1.1.0","html_url":"https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.1.0"}]""", "1.0.0")
         assertEquals("1.1.0", ok!!.latest)
         assertNull(Update.parse("""[{"name":"ReX VPN December build"}]""", "1.0.0"))
     }
 
     @Test fun onlyOwnRepoPagesAreTrusted() {
-        val page = "https://github.com/chaliraza777/ReXVPN/releases/latest"
-        assertEquals("https://github.com/chaliraza777/ReXVPN/releases/tag/v1.0.0",
-            Update.trustedPage("https://github.com/chaliraza777/ReXVPN/releases/tag/v1.0.0"))
+        val page = "https://github.com/ytbasms9-dot/ReXVPN/releases/latest"
+        assertEquals("https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.0.0",
+            Update.trustedPage("https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.0.0"))
         assertEquals(page, Update.trustedPage("https://github.com/someoneelse/ReXVPN/releases/tag/v9"))
-        assertEquals(page, Update.trustedPage("https://github.com/chaliraza777/ReXVPN.evil.com/releases"))
-        assertEquals(page, Update.trustedPage("https://github.com/chaliraza777/ReXVPN/../OtherRepo/releases"))
-        assertEquals(page, Update.trustedPage("http://github.com/chaliraza777/ReXVPN/releases/tag/v1"))
-        assertEquals(page, Update.trustedPage("https://github.com@evil.example/chaliraza777/ReXVPN/releases"))
-        assertEquals(page, Update.trustedPage("https://evil.example/chaliraza777/ReXVPN/releases"))
+        assertEquals(page, Update.trustedPage("https://github.com/ytbasms9-dot/ReXVPN.evil.com/releases"))
+        assertEquals(page, Update.trustedPage("https://github.com/ytbasms9-dot/ReXVPN/../OtherRepo/releases"))
+        assertEquals(page, Update.trustedPage("http://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1"))
+        assertEquals(page, Update.trustedPage("https://github.com@evil.example/ytbasms9-dot/ReXVPN/releases"))
+        assertEquals(page, Update.trustedPage("https://evil.example/ytbasms9-dot/ReXVPN/releases"))
         assertEquals(page, Update.trustedPage(""))
         assertEquals(page, Update.trustedPage("not a url"))
         // and through parse(): a hostile html_url never reaches the UI
@@ -171,17 +171,17 @@ class UpdateTest {
     }
 
     @Test fun apkFromAssetsOnlyFromThisRepo() {
-        val ok = """{"tag_name":"v1.1.2","prerelease":false,"draft":false,"html_url":"https://github.com/chaliraza777/ReXVPN/releases/tag/v1.1.2","body":"","assets":[{"name":"ReXVPN-1.1.2.apk","browser_download_url":"https://github.com/chaliraza777/ReXVPN/releases/download/v1.1.2/ReXVPN-1.1.2.apk"}]}"""
-        assertEquals("https://github.com/chaliraza777/ReXVPN/releases/download/v1.1.2/ReXVPN-1.1.2.apk", Update.parse("[$ok]", "1.1.1")!!.apk)
-        val bad = ok.replace("https://github.com/chaliraza777/ReXVPN/releases/download/", "https://evil.example/")
+        val ok = """{"tag_name":"v1.1.2","prerelease":false,"draft":false,"html_url":"https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.1.2","body":"","assets":[{"name":"ReXVPN-1.1.2.apk","browser_download_url":"https://github.com/ytbasms9-dot/ReXVPN/releases/download/v1.1.2/ReXVPN-1.1.2.apk"}]}"""
+        assertEquals("https://github.com/ytbasms9-dot/ReXVPN/releases/download/v1.1.2/ReXVPN-1.1.2.apk", Update.parse("[$ok]", "1.1.1")!!.apk)
+        val bad = ok.replace("https://github.com/ytbasms9-dot/ReXVPN/releases/download/", "https://evil.example/")
         assertEquals("", Update.parse("[$bad]", "1.1.1")!!.apk)
     }
 
     @Test fun releasesPageRedirectGivesTagAndApk() {
-        val i = Update.infoFromTagUrl("https://github.com/chaliraza777/ReXVPN/releases/tag/v1.1.2", "1.1.1")!!
+        val i = Update.infoFromTagUrl("https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.1.2", "1.1.1")!!
         assertEquals("1.1.2", i.latest); assertTrue(i.newer)
-        assertEquals("https://github.com/chaliraza777/ReXVPN/releases/download/v1.1.2/ReXVPN-1.1.2.apk", i.apk)
-        assertNull(Update.infoFromTagUrl("https://github.com/chaliraza777/ReXVPN/releases/tag/v1.1.2-beta.3", "1.1.1"))
+        assertEquals("https://github.com/ytbasms9-dot/ReXVPN/releases/download/v1.1.2/ReXVPN-1.1.2.apk", i.apk)
+        assertNull(Update.infoFromTagUrl("https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.1.2-beta.3", "1.1.1"))
     }
     @Test fun buildNumberDecidesWhenKnown() {
         // public 1.0.31 is build 300, beta 0.1.290 is build 390
@@ -202,17 +202,17 @@ class UpdateTest {
     }
 
     @Test fun releasesPageNeverDowngradesABetaInstall() {
-        assertFalse(Update.infoFromTagUrl("https://github.com/chaliraza777/ReXVPN/releases/tag/v1.0.31", "0.1.290")!!.newer)
+        assertFalse(Update.infoFromTagUrl("https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.0.31", "0.1.290")!!.newer)
         // a test build of the same number may be newer than that public release: not offered from the page
-        assertFalse(Update.infoFromTagUrl("https://github.com/chaliraza777/ReXVPN/releases/tag/v1.0.31", "1.0.31-beta.84")!!.newer)
+        assertFalse(Update.infoFromTagUrl("https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.0.31", "1.0.31-beta.84")!!.newer)
         // a higher public number is offered
-        assertTrue(Update.infoFromTagUrl("https://github.com/chaliraza777/ReXVPN/releases/tag/v1.0.32", "1.0.31-beta.84")!!.newer)
-        assertFalse(Update.infoFromTagUrl("https://github.com/chaliraza777/ReXVPN/releases/tag/v1.0.30", "1.0.31-beta.84")!!.newer)
+        assertTrue(Update.infoFromTagUrl("https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.0.32", "1.0.31-beta.84")!!.newer)
+        assertFalse(Update.infoFromTagUrl("https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.0.30", "1.0.31-beta.84")!!.newer)
     }
 
     @Test fun betaBuildNumbersNeverGoBack() {
         fun rel(tag: String, vc: Int, pre: Boolean) =
-            """{"tag_name":"$tag","prerelease":$pre,"draft":false,"body":"notes\n<!-- vc:$vc -->","assets":[{"name":"ReXVPN-x.apk","browser_download_url":"https://github.com/chaliraza777/ReXVPN/releases/download/$tag/ReXVPN-x.apk"}]}"""
+            """{"tag_name":"$tag","prerelease":$pre,"draft":false,"body":"notes\n<!-- vc:$vc -->","assets":[{"name":"ReXVPN-x.apk","browser_download_url":"https://github.com/ytbasms9-dot/ReXVPN/releases/download/$tag/ReXVPN-x.apk"}]}"""
         val list = "[" + rel("v1.0.31-beta.84", 184, true) + "," + rel("v1.0.31", 190, false) + "," + rel("v1.0.31-beta.83", 183, true) + "]"
         // beta mode on, build 190 installed: nothing newer
         assertFalse(Update.parse(list, "1.0.31", includePre = true, curVc = 190)!!.newer)
@@ -224,13 +224,13 @@ class UpdateTest {
     }
 
     // what tools/update_json.py writes
-    private val file = """{"tag_name": "v1.0.33", "prerelease": false, "draft": false, "html_url": "https://github.com/chaliraza777/ReXVPN/releases/tag/v1.0.33", "published_at": "2026-12-25T15:09:08Z", "body": "# ReX VPN\n\n- **New**: a \"thing\"\n\n<!-- vc:211 -->\n", "assets": [{"name": "ReXVPN-1.0.33.apk", "browser_download_url": "https://github.com/chaliraza777/ReXVPN/releases/download/v1.0.33/ReXVPN-1.0.33.apk", "digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"}]}"""
+    private val file = """{"tag_name": "v1.0.33", "prerelease": false, "draft": false, "html_url": "https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.0.33", "published_at": "2026-12-25T15:09:08Z", "body": "# ReX VPN\n\n- **New**: a \"thing\"\n\n<!-- vc:211 -->\n", "assets": [{"name": "ReXVPN-1.0.33.apk", "browser_download_url": "https://github.com/ytbasms9-dot/ReXVPN/releases/download/v1.0.33/ReXVPN-1.0.33.apk", "digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"}]}"""
 
     @Test fun theReleasesOwnFileDecidesByBuildNumber() {
         // the test build before the public release with the same number: offered
         val a = Update.parse(file, "1.0.33-beta.110", false, 210)!!
         assertTrue(a.newer); assertEquals("1.0.33", a.latest); assertEquals(211L, a.vc)
-        assertEquals("https://github.com/chaliraza777/ReXVPN/releases/download/v1.0.33/ReXVPN-1.0.33.apk", a.apk)
+        assertEquals("https://github.com/ytbasms9-dot/ReXVPN/releases/download/v1.0.33/ReXVPN-1.0.33.apk", a.apk)
         assertEquals(64, a.sha.length); assertEquals("• New: a \"thing\"", Update.highlights(a.notes))
         assertFalse(Update.parse(file, "1.0.33", false, 211)!!.newer)          // the same build
         assertFalse(Update.parse(file, "1.0.33-beta.120", false, 220)!!.newer) // a test build made later
@@ -238,15 +238,15 @@ class UpdateTest {
     }
 
     @Test fun neverSaysLatestWhenItCanNotKnow() {
-        fun page(v: String, cur: String) = Update.unsure(Update.infoFromTagUrl("https://github.com/chaliraza777/ReXVPN/releases/tag/v$v", cur)!!, cur)
+        fun page(v: String, cur: String) = Update.unsure(Update.infoFromTagUrl("https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v$v", cur)!!, cur)
         assertTrue(page("1.0.33", "1.0.33-beta.110")); assertTrue(page("1.0.33", "0.1.290"))
         assertFalse(page("1.0.33", "1.0.33")); assertFalse(page("1.0.34", "1.0.33-beta.110")); assertFalse(page("1.0.33", "1.0.32")); assertFalse(page("1.0.32", "1.0.33-beta.110"))
     }
 
     @Test fun newestVersionsFromTheFeed() {
-        val f = """<entry><link href="https://github.com/chaliraza777/ReXVPN/releases/tag/v1.0.34-beta.2"/><title>x</title></entry>
-            <link href="https://github.com/chaliraza777/ReXVPN/releases/tag/v1.0.33"/><link href="https://github.com/chaliraza777/ReXVPN/releases/tag/v1.0.33"/>
-            <link href="https://github.com/other/ReXVPN/releases/tag/v9.9.9"/><link href="https://github.com/chaliraza777/ReXVPN/releases/tag/test"/>"""
+        val f = """<entry><link href="https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.0.34-beta.2"/><title>x</title></entry>
+            <link href="https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.0.33"/><link href="https://github.com/ytbasms9-dot/ReXVPN/releases/tag/v1.0.33"/>
+            <link href="https://github.com/other/ReXVPN/releases/tag/v9.9.9"/><link href="https://github.com/ytbasms9-dot/ReXVPN/releases/tag/test"/>"""
         assertEquals(listOf("v1.0.34-beta.2", "v1.0.33"), Update.tagsOf(f))
     }
 
