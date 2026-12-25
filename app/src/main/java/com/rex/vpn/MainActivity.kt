@@ -690,7 +690,7 @@ class MainActivity : Base() {
         // header
         val head = LinearLayout(this)
         head.orientation = LinearLayout.VERTICAL
-        head.background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF6456EE.toInt(), 0xFF7434E4.toInt())).also { it.cornerRadius = dp(17).toFloat() }
+        head.background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF6456EE.toInt(), 0xFF06B6D4.toInt())).also { it.cornerRadius = dp(17).toFloat() }
         head.setPadding(dp(13), dp(13), dp(13), dp(13))
         val hr = LinearLayout(this)
         hr.gravity = Gravity.CENTER_VERTICAL
