@@ -158,7 +158,7 @@ class MainActivity : Base() {
         bar.gravity = Gravity.CENTER_VERTICAL
         bar.setPadding(dp(5), dp(6), dp(4), 0)
         bar.addView(ico("menu") { drawer(true) })
-        bar.addView(label("ReX VPN", 19f, C.text, true).also {
+        bar.addView(label("Luffy Workz Tunnel", 19f, C.text, true).also {
             it.setPadding(dp(6), 0, 0, 0); it.maxLines = 1; it.gravity = Gravity.CENTER_VERTICAL
             it.setAutoSizeTextTypeUniformWithConfiguration(13, 17, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
         }, lp(0, dp(30), 1f))
@@ -697,14 +697,14 @@ class MainActivity : Base() {
         val logo = ImageView(this)
         logo.setImageResource(R.drawable.logo)   // rounded-square vector; no extra chip/padding (that made square corners stick out)
         logo.scaleType = ImageView.ScaleType.FIT_CENTER
-        logo.contentDescription = "ReX VPN"
+        logo.contentDescription = "Luffy Workz Tunnel"
         // Hold the logo: pin the Rex Toggle shortcut to the home screen.
         logo.setOnLongClickListener { pinRexToggle(); true }
         hr.addView(logo, lp(dp(40), dp(40)))
         val tc = LinearLayout(this)
         tc.orientation = LinearLayout.VERTICAL
         tc.setPadding(dp(12), 0, 0, 0)
-        tc.addView(label("ReX VPN", 19f, C.onAccent, true))
+        tc.addView(label("Luffy Workz Tunnel", 19f, C.onAccent, true))
         tc.addView(label("v$v", 12f, 0xCCFFFFFF.toInt()))
         hr.addView(tc, lp(0, WRAP, 1f))
         head.addView(hr)
@@ -908,7 +908,7 @@ class MainActivity : Base() {
                     }
                 }
                 if (i.getStringExtra("rx_token") == Store.internalToken(this)) run()
-                else AlertDialog.Builder(this).setTitle("ReX VPN")
+                else AlertDialog.Builder(this).setTitle("Luffy Workz Tunnel")
                     .setMessage(if (act == PING) "Ping all configs?" else if (act == GAME) "Turn Game mode on or off?" else if (Core.state == Core.OFF) "Connect the VPN?" else "Disconnect the VPN?")
                     .setPositiveButton("Yes") { _, _ -> run() }.setNegativeButton("No", null).show()
                 return

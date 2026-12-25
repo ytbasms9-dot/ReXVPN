@@ -432,17 +432,7 @@ class SettingsActivity : Base() {
             }.setNegativeButton("Cancel", null).show()
         }
 
-        sec("About and updates", "info", C.blue)
-        row("ReX VPN", "github.com/chaliraza777/ReXVPN", null, try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (e: Exception) { "" }) {
-            try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/chaliraza777/ReXVPN"))) } catch (e: Exception) { }
-        }
-        row("Check for updates", "Look for a newer version on GitHub", null, "Check") { checkUpdates() }
-        togRow("testupd", false, "Test updates", "Off: only public releases are offered. On: test builds too") {
-            // Turning it on must offer the beta NOW, not after the 6 h throttle /
-            // a day's snooze / an old skip: clear those and check straight away.
-            Store.setStr(this, "upchk", "0"); Store.setStr(this, "upsnooze", "0"); Store.setStr(this, "upskip", "")
-            if (Store.flag(this, "testupd", false)) checkUpdates()
-        }
+        
         row("My device ID", Lock.deviceId(this), null, "Copy") {
             (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("id", Lock.deviceId(this))); toast("Copied")
         }
