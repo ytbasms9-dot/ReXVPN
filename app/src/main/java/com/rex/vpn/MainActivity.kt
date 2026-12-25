@@ -348,7 +348,7 @@ class MainActivity : Base() {
         fab.orientation = LinearLayout.VERTICAL
         fab.gravity = Gravity.CENTER
         fab.contentDescription = "Connect"
-        fab.background = fabBg(0xFF7F70F7.toInt(), 0xFF6A35E0.toInt())
+        fab.background = fabBg(0xFF22D3EE.toInt(), 0xFF0284C7.toInt())
         fab.elevation = dp(4).toFloat()
         fabIcon = Ico(this, "power"); fabIcon.color = C.onAccent; fabIcon.glyphScale = 0.72f
         // icon/spinner scale with the button so nothing clips on small screens
@@ -1186,7 +1186,7 @@ class MainActivity : Base() {
             Core.ON -> intArrayOf(0xFF11766B.toInt(), 0xFF0B5A51.toInt(), 0xFF06302F.toInt())
             Core.CONNECTING -> intArrayOf(0xFF2563C9.toInt(), 0xFF1A4796.toInt(), 0xFF0D2656.toInt())
             Core.BLOCKED -> intArrayOf(0xFF991B1B.toInt(), 0xFF7F1D1D.toInt(), 0xFF450A0A.toInt())
-            else -> intArrayOf(0xFF6A5AF0.toInt(), 0xFF5038C4.toInt(), 0xFF2D1B85.toInt())
+            else -> intArrayOf(0xFF06B6D4.toInt(), 0xFF0284C7.toInt(), 0xFF0C4A6E.toInt())
         }
         val g = android.graphics.drawable.GradientDrawable(
             android.graphics.drawable.GradientDrawable.Orientation.TL_BR, colors)
@@ -1264,13 +1264,13 @@ class MainActivity : Base() {
             Core.ON -> fabBg(0xFF18B5A4.toInt(), 0xFF0F7D72.toInt())
             Core.CONNECTING -> fabBg(0xFF3B82F6.toInt(), 0xFF1D4ED8.toInt())
             Core.BLOCKED -> fabBg(0xFFEF4444.toInt(), 0xFFB91C1C.toInt())
-            else -> fabBg(0xFF7F70F7.toInt(), 0xFF6A35E0.toInt())
+            else -> fabBg(0xFF22D3EE.toInt(), 0xFF0284C7.toInt())
         }
         fabRing.background = ringBg(when (Core.state) {
             Core.ON -> 0xFF5EEAD4.toInt()
             Core.CONNECTING -> 0xFFA9D0FF.toInt()
             Core.BLOCKED -> 0xFFFCA5A5.toInt()
-            else -> 0xFFCFC7FF.toInt()
+            else -> 0xFF7DD3FC.toInt()
         })
         val connecting = Core.state == Core.CONNECTING
         fabIcon.visibility = if (connecting) View.GONE else View.VISIBLE
