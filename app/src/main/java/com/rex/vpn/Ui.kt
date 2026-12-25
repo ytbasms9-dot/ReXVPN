@@ -35,7 +35,7 @@ object C {
         if (l) {
             // high contrast: pure white page, black text, readable grey (owner's choice)
             bg = c(0xFFFFFFFF); card = bg; card2 = c(0xFFF4F4F6); sel = c(0xFFF0FBF8); line = c(0xFFD3D3DC); sheet = bg; row = card2; off = c(0xFF8B8B99)
-            text = c(0xFF000000); muted = c(0xFF45454F); logc = c(0xFF111111); accent = c(0xFF0284C7); fill = accent
+            text = c(0xFF000000); muted = c(0xFF45454F); logc = c(0xFF111111); accent = c(0xFF0369A1); fill = accent
             gold = c(0xFF8A4B08); green = c(0xFF0B7566); red = c(0xFFC02626); amber = c(0xFFA34700); coral = c(0xFFA83A10); blue = c(0xFF0D4F86); ripple = 0x1F000000
             tints = mapOf(accent to (c(0xFFE0F2FE) to c(0xFF7DD3FC)), green to (c(0xFFDCF5EF) to c(0xFFA9DFD1)), gold to (c(0xFFFBECD9) to c(0xFFECC99A)),
                 red to (c(0xFFFDE4E4) to c(0xFFF3B6B6)), blue to (c(0xFFDEF0FF) to c(0xFFABD3F5)), amber to (c(0xFFFDECCF) to c(0xFFF0CD97)),
@@ -43,7 +43,7 @@ object C {
         } else {
             // high contrast: pure black page, white text, light grey (owner's choice); the accent stays violet
             bg = c(0xFF000000); card = c(0xFF0C0C10); card2 = c(0xFF1C1C23); sel = c(0xFF0C1D1A); line = c(0xFF30303B); sheet = c(0xFF131318); row = card2; off = c(0xFF55555F)
-            text = c(0xFFFFFFFF); muted = c(0xFFBDBDC9); logc = c(0xFFF0F0F0); accent = c(0xFF38BDF8); fill = c(0xFF0284C7)
+            text = c(0xFFFFFFFF); muted = c(0xFFBDBDC9); logc = c(0xFFF0F0F0); accent = c(0xFF38BDF8); fill = c(0xFF0369A1)
             gold = c(0xFFFAC775); green = c(0xFF5EEAD4); red = c(0xFFFF9D9D); amber = c(0xFFFCD34D); coral = c(0xFFFFB08A); blue = c(0xFF8FCBFF); ripple = 0x22FFFFFF
             tints = mapOf(accent to (c(0xFF0C2233) to c(0xFF1E4E6E)), green to (c(0xFF12352F) to c(0xFF245C51)), gold to (c(0xFF3A2811) to c(0xFF674A20)),
                 red to (c(0xFF3D1C22) to c(0xFF6D333C)), blue to (c(0xFF12304A) to c(0xFF24557C)), amber to (c(0xFF3A2D0A) to c(0xFF6B5518)),
