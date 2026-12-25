@@ -10,12 +10,12 @@ object Update {
     // NOT /releases/latest: that endpoint skips pre-releases, and with the Settings
     // "Test updates" toggle ON they must be offered too. OFF (default) filters them
     // out in parse(), so users only ever see public releases.
-    private const val API = "https://api.github.com/repos/chaliraza777/ReXVPN/releases?per_page=30"
-    private const val PAGE = "https://github.com/chaliraza777/ReXVPN/releases/latest"
+    private const val API = "https://api.github.com/repos/ytbasms9-dot/ReXVPN/releases?per_page=30"
+    private const val PAGE = "https://github.com/ytbasms9-dot/ReXVPN/releases/latest"
     /** A small file in every release with its build number and checksum. GitHub's API answers only 60 questions an
      *  hour per IP, and all users of one VPN server share its IP; a file has no such limit. */
     private const val FILE = "update.json"
-    private const val FEED = "https://github.com/chaliraza777/ReXVPN/releases.atom"
+    private const val FEED = "https://github.com/ytbasms9-dot/ReXVPN/releases.atom"
 
     data class Info(val latest: String, val current: String, val newer: Boolean, val url: String, val notes: String, val published: Long = 0, val apk: String = "",
                     val vc: Long = 0, val pre: Boolean = false, val sha: String = "")
@@ -32,7 +32,7 @@ object Update {
         return if (v.first.size == 3 && v.first[0] == 0L && v.first[1] == 1L && v.second.isEmpty()) 100 + v.first[2] else 0
     }
 
-    private const val DL = "https://github.com/chaliraza777/ReXVPN/releases/download/"
+    private const val DL = "https://github.com/ytbasms9-dot/ReXVPN/releases/download/"
     /** The release's APK file, only from this repo's own downloads. */
     internal fun apkOf(o: JSONObject): String {
         val a = o.optJSONArray("assets") ?: return ""
@@ -97,7 +97,7 @@ object Update {
         val uri = try { URI(u) } catch (e: Exception) { return PAGE }
         val path = uri.path ?: return PAGE
         val ok = uri.scheme == "https" && uri.host == "github.com" && uri.userInfo == null &&
-            (path == "/chaliraza777/ReXVPN" || path.startsWith("/chaliraza777/ReXVPN/")) &&
+            (path == "/ytbasms9-dot/ReXVPN" || path.startsWith("/ytbasms9-dot/ReXVPN/")) &&
             path.split('/').none { it == ".." || it == "." }
         return if (ok) u else PAGE
     }
@@ -174,7 +174,7 @@ object Update {
     }
 
     /** The versions in the releases feed, newest first (pure, unit-tested). */
-    internal fun tagsOf(feed: String): List<String> = Regex("""/chaliraza777/ReXVPN/releases/tag/([A-Za-z0-9.+_-]+)""").findAll(feed)
+    internal fun tagsOf(feed: String): List<String> = Regex("""/ytbasms9-dot/ReXVPN/releases/tag/([A-Za-z0-9.+_-]+)""").findAll(feed)
         .map { it.groupValues[1] }.filter { parseVer(it) != null }.distinct().toList()
 
     /** Without the API: the release's own [FILE], with its build number. Test updates: the newest three of all. */
@@ -208,7 +208,7 @@ object Update {
         // number (made earlier, at a lower build): from the page, only a higher number counts.
         val isNewer = c.first.firstOrNull() != 0L &&
             (if (c.second.isEmpty()) newer(latest, cur) else newer(latest, c.first.joinToString(".")))
-        return Info(latest, cur, isNewer, trustedPage("https://github.com/chaliraza777/ReXVPN/releases/tag/$tag"), "", 0,
+        return Info(latest, cur, isNewer, trustedPage("https://github.com/ytbasms9-dot/ReXVPN/releases/tag/$tag"), "", 0,
             DL + tag + "/ReXVPN-" + latest + ".apk")
     }
 

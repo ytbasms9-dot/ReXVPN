@@ -735,11 +735,6 @@ class MainActivity : Base() {
         item("shield", "Rules", "Block ads, choose sites", C.red) { startActivity(Intent(this, SettingsActivity::class.java).putExtra("page", "rules")) }
         item("apps", "App filter", "Which apps use the VPN", C.blue) { startActivity(Intent(this, SettingsActivity::class.java).putExtra("page", "apps")) }
         item("gear", "Settings", "Connection, network, look") { startActivity(Intent(this, SettingsActivity::class.java)) }
-        item("info", "About", "Version and updates", C.gold) {
-            AlertDialog.Builder(this).setTitle("ReX VPN $v")
-                .setMessage("A simple VPN client for your own servers (any V2Ray panel).\nOpen source: github.com/chaliraza777/ReXVPN")
-                .setPositiveButton("OK", null).show()
-        }
         val sv = android.widget.ScrollView(this)
         sv.isVerticalScrollBarEnabled = false
         sv.addView(items)
