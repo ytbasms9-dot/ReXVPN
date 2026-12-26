@@ -11,7 +11,7 @@ android {
     namespace = "com.rex.vpn"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.lfw.vpn"
+        applicationId = "com.lfw.vpn.client"
         minSdk = 26
         targetSdk = 35
         versionCode = 100 + vc

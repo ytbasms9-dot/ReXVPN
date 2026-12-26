@@ -158,14 +158,19 @@ class MainActivity : Base() {
         bar.gravity = Gravity.CENTER_VERTICAL
         bar.setPadding(dp(5), dp(6), dp(4), 0)
         bar.addView(ico("menu") { drawer(true) })
-        bar.addView(label("Luffy Workz Tunnel", 19f, C.text, true).also {
+        bar.addView(label("Luffy Workz Client", 19f, C.text, true).also {
             it.setPadding(dp(6), 0, 0, 0); it.maxLines = 1; it.gravity = Gravity.CENTER_VERTICAL
             it.setAutoSizeTextTypeUniformWithConfiguration(13, 17, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
         }, lp(0, dp(30), 1f))
         bar.addView(ico("paste") { importClipboard() })
         bar.addView(ico("qr") { scanQr() })
         bar.addView(ico("pulse") { pingAll() })
-        bar.addView(ico("plus") { addMenu() })
+        bar.addView(ico("key") {
+            val id = Lock.deviceId(this)
+            (getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Device ID", id))
+            toast("Device ID copied: " + id)
+            showDeviceIdDialog()
+        })
         val more = ico("more") { }
         more.setOnClickListener { moreMenu(more) }
         bar.addView(more)
@@ -580,7 +585,7 @@ class MainActivity : Base() {
             }
         } catch (e: Exception) { }
         AlertDialog.Builder(this).setTitle("Add Luffy Toggle")
-            .setMessage("Your launcher did not accept the add request.\n\nAdd the Rex Toggle widget instead:\n1. Hold an empty spot on the home screen\n2. Tap Widgets\n3. Choose Luffy Workz Tunnel \u2192 Rex Toggle")
+            .setMessage("Your launcher did not accept the add request.\n\nAdd the Rex Toggle widget instead:\n1. Hold an empty spot on the home screen\n2. Tap Widgets\n3. Choose Luffy Workz Client \u2192 Rex Toggle")
             .setPositiveButton("OK", null).show()
     }
 
@@ -697,14 +702,14 @@ class MainActivity : Base() {
         val logo = ImageView(this)
         logo.setImageResource(R.drawable.logo)   // rounded-square vector; no extra chip/padding (that made square corners stick out)
         logo.scaleType = ImageView.ScaleType.FIT_CENTER
-        logo.contentDescription = "Luffy Workz Tunnel"
+        logo.contentDescription = "Luffy Workz Client"
         // Hold the logo: pin the Rex Toggle shortcut to the home screen.
         logo.setOnLongClickListener { pinRexToggle(); true }
         hr.addView(logo, lp(dp(40), dp(40)))
         val tc = LinearLayout(this)
         tc.orientation = LinearLayout.VERTICAL
         tc.setPadding(dp(12), 0, 0, 0)
-        tc.addView(label("Luffy Workz Tunnel", 19f, C.onAccent, true))
+        tc.addView(label("Luffy Workz Client", 19f, C.onAccent, true))
         tc.addView(label("v$v", 12f, 0xCCFFFFFF.toInt()))
         hr.addView(tc, lp(0, WRAP, 1f))
         head.addView(hr)
@@ -797,7 +802,7 @@ class MainActivity : Base() {
             .setPositiveButton("OK", null).show()
         if (Store.unreadable) {
             if (Store.unreadableLong && lockedDlg == null) lockedDlg = AlertDialog.Builder(this).setTitle("Your configs are safe")
-                .setMessage("The phone's secure storage does not open them right now. Luffy Workz Tunnel keeps trying, and they come back by themselves.\n\nIf it takes long, restart the phone.")
+                .setMessage("The phone's secure storage does not open them right now. Luffy Workz Client keeps trying, and they come back by themselves.\n\nIf it takes long, restart the phone.")
                 .setPositiveButton("OK", null)
                 .setNeutralButton("Start with an empty list") { _, _ ->
                     AlertDialog.Builder(this).setTitle("Start with an empty list?").setMessage("The saved configs and subscriptions can not be opened after this. Try restarting the phone first.")
@@ -809,7 +814,7 @@ class MainActivity : Base() {
         if (storageTold || isFinishing) return
         storageTold = true
         AlertDialog.Builder(this).setTitle("Changes are not saved yet")
-            .setMessage("The phone's secure storage is not working right now. Your changes are kept only while Luffy Workz Tunnel stays open, and are saved by themselves as soon as it works again.\n\nKeep the app open, or restart the phone if this message comes back.")
+            .setMessage("The phone's secure storage is not working right now. Your changes are kept only while Luffy Workz Client stays open, and are saved by themselves as soon as it works again.\n\nKeep the app open, or restart the phone if this message comes back.")
             .setPositiveButton("OK", null).show()
     }
     private val onCore: () -> Unit = {
@@ -903,7 +908,7 @@ class MainActivity : Base() {
                     }
                 }
                 if (i.getStringExtra("rx_token") == Store.internalToken(this)) run()
-                else AlertDialog.Builder(this).setTitle("Luffy Workz Tunnel")
+                else AlertDialog.Builder(this).setTitle("Luffy Workz Client")
                     .setMessage(if (act == PING) "Ping all configs?" else if (act == GAME) "Turn Game mode on or off?" else if (Core.state == Core.OFF) "Connect the VPN?" else "Disconnect the VPN?")
                     .setPositiveButton("Yes") { _, _ -> run() }.setNegativeButton("No", null).show()
                 return
@@ -1389,9 +1394,8 @@ class MainActivity : Base() {
 
     private fun importText(t: String) {
         val s = t.trim()
-        if ((s.startsWith("http://") && Node.parse(s) == null) || s.startsWith("https://")) { addSub(s); return }
-        val nodes = Node.parseMany(s)
-        if (nodes.isEmpty()) { toast("No config found (vless, vmess, trojan, ss, hysteria2, wireguard, .ovpn)"); return }
+        val nodes = Node.parseMany(s).filter { it.locked }
+        if (nodes.isEmpty()) { toast("Only official Luffy Workz Locked Configs are allowed"); return }
         val g = "default"
         Store.add(this, g, nodes)
         Store.tab = g
@@ -1426,7 +1430,7 @@ class MainActivity : Base() {
         ), arrows = true)
     }
 
-    private fun manual(type: String) { startActivity(Intent(this, EditActivity::class.java).putExtra("type", type).putExtra("group", "default")) }
+    private fun manual(type: String) { toast("Only official Locked Configs are allowed in Luffy Workz Client") }
 
     private fun addSub(url0: String = "") {
         val box = LinearLayout(this)
@@ -1806,7 +1810,7 @@ class MainActivity : Base() {
 
     /** NetMod-style export: the link is sealed (server hidden) with the rules you tick. */
     private fun exportLocked(n0: Node) {
-        if (!Lock.arm(this)) { toast("Locked configs can only be created in the original Luffy Workz Tunnel app"); return }
+        if (!Lock.arm(this)) { toast("Locked configs can only be created in the original Luffy Workz Client app"); return }
         val col = LinearLayout(this)
         col.orientation = LinearLayout.VERTICAL
         col.setPadding(dp(20), dp(6), dp(20), dp(4))
