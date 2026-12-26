@@ -1172,7 +1172,7 @@ class MainActivity : Base() {
             drawSubCard(g)
             val page = pageViews[g.id] ?: continue
             val mine = groupLists[g.id] ?: listOf()
-            page.empty.text = if (mine.isEmpty()) (if (g.id == "default") "No configs yet.\n\nCopy a link (vless, vmess, trojan, ss, hysteria2, wireguard, rexssh, UDP Custom) or a WireGuard file and tap 📋,\nscan a QR (▦), or add a subscription with ＋." else "This subscription is empty. Long press its tab to update it.") else ""
+            page.empty.text = if (mine.isEmpty()) (if (g.id == "default") "No configs yet.\n\nTap the Key icon above to copy your Device ID, then import a locked config link from the owner Master Luffy." else "This subscription is empty. Long press its tab to update it.") else ""
             page.empty.visibility = if (mine.isEmpty()) View.VISIBLE else View.GONE
         }
         notifyLists()
