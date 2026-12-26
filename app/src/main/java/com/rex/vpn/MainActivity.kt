@@ -169,7 +169,15 @@ class MainActivity : Base() {
             val id = Lock.deviceId(this)
             (getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Device ID", id))
             toast("Device ID copied: " + id)
-            showDeviceIdDialog()
+            android.app.AlertDialog.Builder(this)
+                .setTitle("Your Device ID")
+                .setMessage(id + "\n\nCopied to clipboard! Send this ID to Luffy Workz Admin to activate your locked config.")
+                .setPositiveButton("Copy Again") { _, _ ->
+                    (getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Device ID", id))
+                    toast("Copied: " + id)
+                }
+                .setNegativeButton("Close", null)
+                .show()
         })
         val more = ico("more") { }
         more.setOnClickListener { moreMenu(more) }
